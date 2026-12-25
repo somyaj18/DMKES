@@ -30,12 +30,29 @@ DMKES compares multiple PDF documents against a master document to calculate sim
 
 ## Setup and run
 
-```bash
-pip install pandas numpy scikit-learn PyPDF2 matplotlib pillow groq
-python app.py
-```
+1. Install dependencies:
 
-> Note: set your own Groq API key in the environment/configuration before running the chatbot — never commit API keys to a repository.
+   ```bash
+   pip install pandas numpy scikit-learn PyPDF2 matplotlib pillow groq
+   ```
+
+2. Set your Groq API key as an environment variable (never hard-code it or commit it to the repository). See `.env.example` for the variable name:
+
+   ```bash
+   # macOS / Linux
+   export GROQ_API_KEY=your_groq_api_key_here
+
+   # Windows PowerShell
+   $env:GROQ_API_KEY="your_groq_api_key_here"
+   ```
+
+3. Run the app:
+
+   ```bash
+   python app.py
+   ```
+
+> ⚠️ Security note: a Groq API key was previously committed to this repository. That key must be treated as compromised — revoke/rotate it in the Groq Console and use a fresh key via the `GROQ_API_KEY` environment variable. Removing a key from the latest code does not remove it from git history, so rotation is essential.
 
 The exploratory analysis behind the tool is in [`document matching.ipynb`](document%20matching.ipynb).
 
