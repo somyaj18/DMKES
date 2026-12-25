@@ -19,7 +19,9 @@ from nltk.corpus import stopwords
 nltk.download('punkt')
 nltk.download('stopwords')
 # Set groqAI API key
-groq_api = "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"
+groq_api = os.environ.get("GROQ_API_KEY")
+if not groq_api: raise RuntimeError("GROQ_API_KEY environment variable is not set. Set it before running app.py (see .env.example).")
+    
 # https://api.groq.com/openai/v1/chat/completions
 
 def calculate_matching_percentage():
@@ -453,7 +455,7 @@ def open_chatbot_window():
         chat_history += f"User Question: {user_input}"
 
         # Groq API Integration
-        groq_api = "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"  # Replace with your actual key
+        # GROQ_API_KEY is loaded from the environment at the top of this file
         url = "https://api.groq.com/openai/v1/chat/completions"
 
         headers = {
@@ -507,4 +509,5 @@ chatbot_label.place(relx=1, rely=1, anchor="se", x=-40, y=-60)
 # Bind the chatbot popup function to the image label
 chatbot_label.bind("<Button-1>", lambda event: open_chatbot_window())
 
-root.mainloop()
+root.mainloop()groq_api = os.environ.get("GROQ_API_KEY")
+if not groq_api: raise RuntimeError("GROQ_API_KEY environment variable is not set. Set it before running app.py 
